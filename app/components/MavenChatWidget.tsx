@@ -9,6 +9,7 @@ declare global {
         load: (config: {
           organizationId: string;
           agentId: string;
+          bgColor?: string;
         }) => void;
       };
     };

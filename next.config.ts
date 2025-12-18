@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "www.mavenagi.com",
+      },
+    ],
+  },
   async headers() {
     return [
       {
@@ -14,7 +22,7 @@ const nextConfig: NextConfig = {
               "connect-src 'self' https://chat.onmaven.app",
               "frame-src https://chat.onmaven.app",
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: https:",
+              "img-src 'self' data: https: https://www.mavenagi.com",
               "font-src 'self' data:",
             ].join("; "),
           },

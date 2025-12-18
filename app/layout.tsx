@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
+import { MavenChatWidget } from "./components/MavenChatWidget";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,6 +30,11 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <Script
+          src="https://chat.onmaven.app/js/widget.js"
+          strategy="afterInteractive"
+        />
+        <MavenChatWidget />
       </body>
     </html>
   );
